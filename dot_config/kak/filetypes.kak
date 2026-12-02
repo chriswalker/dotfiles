@@ -2,39 +2,23 @@
 # Filetypes configuration.
 # -----------------------------------------------------------------------------
 
-# Config for Go filetypes.
-hook global WinSetOption filetype=go %{
-    # Use golangci-lint for linting.
-    set window formatcmd 'goimports'
-    set window lintcmd 'golangci-lint run'
-
-    # LSP-related config.
+# General LSP config for code filetypes. Only enable it for filetypes with
+# a server installed.
+hook global WinSetOption filetype=(go|lua) %{
     lsp-enable-window
-	lsp-inlay-diagnostics-enable buffer
-    set-option global lsp_auto_highlight_references true
+}
 
-    # Some additional LSP functionality to the goto/user mappings.
-    map -docstring 'implementations' global goto I '<esc>:lsp-implementation<ret>' 
+lsp-inlay-diagnostics-enable global
+set-option global lsp_auto_highlight_references true
 
-    # Show hover info for the symbol under the cursor.
-    map -docstring "Show hover info for symbol" global user i ':lsp-hover<ret>'
-    # Jump to prev/next functions.
-    map -docstring "previous function" global goto [ '<esc>:lsp-previous-function<ret>'
-    map -docstring "next function" global goto ] '<esc>:lsp-next-function<ret>'
-    # Fuzzy-find document symbols and jump to selection.
-    map -docstring "document symbol" global goto s '<esc>:lsp-goto-document-symbol<ret>'
+# Config for Go filetypes.
+hook global BufSetOption filetype=go %{
+    set-option buffer formatcmd 'goimports'
+    set-option buffer lintcmd 'golangci-lint run'
 
-    # Add in previously defaulted mappings in kak-lsp
-    map global goto d <esc>:lsp-definition<ret> -docstring 'LSP definition'
-    map global goto r <esc>:lsp-references<ret> -docstring 'LSP references'
-    map global goto y <esc>:lsp-type-definition<ret> -docstring 'LSP type definition'
-
-    # Provide easy-access to LSP user mode.
-    map -docstring "LSP - Enter LSP user mode" global user l :enter-user-mode<space>lsp<ret>
-    
-    # Run goimports for formatting.
-    hook buffer BufWritePre .* %{
-		format-buffer
+    remove-hooks buffer go-save
+    hook -group go-save buffer BufWritePre .* %{
+        format-buffer
         lint
     }
 
@@ -52,55 +36,30 @@ hook global BufCreate .*go\.(mod|sum) %{
 }
 
 # Shell scripts.
-hook global WinSetOption filetype=sh %{
-    # Use shellcheck for linting.
-    set window lintcmd 'shellcheck -fgcc -Cnever'
-    set window formatcmd 'shfmt -ci -i 2'
+hook global BufSetOption filetype=sh %{
+    set-option buffer lintcmd 'shellcheck -fgcc -Cnever'
+    set-option buffer formatcmd 'shfmt -ci -i 2'
 
-    # Format and lint on save.
-    hook buffer BufWritePre .* %{
-        format
+    remove-hooks buffer sh-save
+    hook -group sh-save buffer BufWritePre .* %{
+        format-buffer
         lint
     }
 }
 
 # JSON.
-hook global WinSetOption filetype=json %{
-    set window formatcmd 'jsonfmt'
+hook global BufSetOption filetype=json %{
+    set-option buffer formatcmd 'jsonfmt'
 
     # No formatting on save; don't always want
     # to do this.
 }
 
 # Lua.
-hook global WinSetOption filetype=lua %{
-    # LSP-related config.
-    set-option buffer lsp_servers %{
-        [lua]
-        filetypes = ["lua"]
-        root_globs = [".git"]
-        command = "lua-language-server"
-        settings_section = "lua"
-    }
-    lsp-enable-window
-	lsp-inlay-diagnostics-enable buffer
-    set-option global lsp_auto_highlight_references true
-
-    # TODO - formatcmd (maybe lint)
-
-    # Fuzzy-find document symbols and jump to selection.
-    map -docstring "document symbol" global goto s '<esc>:lsp-goto-document-symbol<ret>'
-
-    # Add in previously defaulted mappings in kak-lsp
-    map global goto d <esc>:lsp-definition<ret> -docstring 'LSP definition'
-    map global goto r <esc>:lsp-references<ret> -docstring 'LSP references'
-    map global goto y <esc>:lsp-type-definition<ret> -docstring 'LSP type definition'
-
-    # Provide easy-access to LSP user mode.
-    map -docstring "LSP - Enter LSP user mode" global user l :enter-user-mode<space>lsp<ret>
-
-    # Format on save (via lua-language-server).
-    hook buffer BufWritePre .* lsp-formatting-sync
+hook global BufSetOption filetype=lua %{
+    # Format on save via lua-language-server.
+    remove-hooks buffer lua-save
+    hook -group lua-save buffer BufWritePre .* lsp-formatting-sync
 }
 
 # Remove kakoune-lsp's default lsp-goto hooks, and re-apply them

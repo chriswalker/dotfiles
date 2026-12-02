@@ -25,6 +25,10 @@ add-highlighter global/ wrap
 # Marker for excessive line length
 add-highlighter global/ column 90 Ruler
 
+# LSP diagnostics output colouring.
+set-face global DiagnosticWarning yellow,bright-yellow,yellow+u
+set-face global DiagnosticError   red,bright-red,red+u
+
 # Hooks
 # -----------------------------------------------------------------------------
 hook global WinCreate .* %{
@@ -41,10 +45,15 @@ define-command fz -params 1 -shell-script-candidates %{
     edit %arg{1}
 }
 
-hook global ModeChange insert:normal %{ 
-	git update-diff
+# Git diff flags in the gutter, only for files inside a Git work tree.
+hook global WinCreate (?!\*).* %{
+    evaluate-commands %sh{
+        cd "$(dirname "${kak_buffile}")" 2>/dev/null || exit
+        git rev-parse --is-inside-work-tree >/dev/null 2>&1 || exit
+        echo 'git show-diff'
+        echo 'hook window ModeChange insert:normal %{ git update-diff }'
+        echo 'remove-hooks buffer git-diff'
+        echo 'hook -group git-diff buffer BufWritePost .* %{ git update-diff }'
+    }
 }
-
-hook global WinCreate .* %{ git show-diff }
-hook global BufWritePost .* %{ git update-diff }
 

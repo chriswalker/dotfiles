@@ -4,41 +4,33 @@
 
 declare-option -docstring "VCS information (Jujutsu or Git) for the current buffer" \
     str modeline_vcs_info
-    
+
+# Prefix the modeline with VCS info. The option is empty outside a repository.
+set-option global modelinefmt "%%opt{modeline_vcs_info}%opt{modelinefmt}"
+
 hook global WinCreate .* %{
     hook window NormalIdle .* %{
         evaluate-commands %sh{
-            vcs_info=""
-            if jj root --quiet &>/dev/null; then
-              # In a Jujutsu repository - get the current Change ID
-              # and any bookmark.
-              working_copy=$(jj log --no-graph -r "@" -T "change_id.short()")
-              bookmarks=$(jj log --no-graph -r "bookmarks() & @" -T "bookmarks.join(' ')")
-              if [ -n "${bookmarks}" ]; then
-                  vcs_info="${working_copy}|${bookmarks}"
-              else
-                  vcs_info="${working_copy}"
-              fi
+            # Only file buffers have a directory to check.
+            case "${kak_buffile}" in
+                /*) cd "$(dirname "${kak_buffile}")" 2>/dev/null || exit ;;
+                *) exit ;;
+            esac
+
+            if jj root --quiet >/dev/null 2>&1; then
+                # Change ID plus any bookmarks. --ignore-working-copy stops
+                # every idle from snapshotting the working copy.
+                vcs_info=$(jj log --ignore-working-copy --no-graph -r @ \
+                    -T 'change_id.short() ++ if(bookmarks, "|" ++ bookmarks.join(" "))')
             else
-              # Check if we're in a Git repo.
-              git_info=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
-              if [ -n "${git_info}" ]; then
-                vcs_info="${git_info}"
-              fi
+                vcs_info=$(git rev-parse --abbrev-ref HEAD 2>/dev/null)
             fi
 
             if [ -n "${vcs_info}" ]; then
-                printf 'set window modeline_vcs_info %%{%s}' "[${vcs_info}]"
+                printf 'set-option window modeline_vcs_info %%{[%s] }\n' "${vcs_info}"
+            else
+                echo 'set-option window modeline_vcs_info ""'
             fi
         }
-    }
-}
-
-hook global WinCreate .* %{
-    evaluate-commands %sh{
-        is_vcs_tree=$(cd "$(dirname "${kak_buffile}")" && git rev-parse --is-inside-work-tree 2>/dev/null) || $(cd "$(dirname "${kak_buffile}")" && jj root --quiet @>/dev/null)
-        if [ "${is_vcs_tree}" = 'true' ]; then
-            printf 'set-option window modelinefmt %%{%s}' "%opt{modeline_vcs_info} ${kak_opt_modelinefmt}"
-        fi
     }
 }

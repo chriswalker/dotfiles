@@ -8,11 +8,17 @@ plug "andreyorst/plug.kak" noload
 # golang.kak - additional Go-related functionality.
 # -----------------------------------------------------------------------------
 plug "https://tangled.org/chrismwalker.net/golang.kak" ensure %{
-    map -docstring "Go - Switch to alternate file" global user a :go-alternate<ret>
-    map -docstring "Go - Run tests in current package" global user t :go-test<ret>
-    map -docstring "Go - Display godoc for symbol under cursor" global user d :go-doc-info<ret>
-    map -docstring "Go - Display coverage for current file" global user c :go-coverage<ret>
-    map -docstring "Go - Add JSON tags to struct" global user j :go-add-tags<space>json<ret>
+    try %{ declare-user-mode golang }
+    map -docstring "Switch to alternate file" global golang a :go-alternate<ret>
+    map -docstring "Display godoc for symbol (LSP)" global golang d :lsp-hover<ret>
+    map -docstring "Run tests in current package" global golang t :go-test<ret>
+    map -docstring "Display coverage for current file" global golang c :go-coverage<ret>
+    map -docstring "Add JSON tags to struct" global golang j :go-add-tags<space>json<ret>
+
+    hook global WinSetOption filetype=go %{
+        map -docstring "Go - Enter Go user mode" window user g ":enter-user-mode golang<ret>"
+        hook -once -always window WinSetOption filetype=.* %{ unmap window user g }
+    }
 }
 
 # rex.kak - makes Kakoune Rex-aware, if Kakoune is running within Rex.
@@ -42,6 +48,6 @@ try %{
             map -docstring "Split down and run" global rex <minus> ':rex-terminal-vertical<space>'
             # Open a new pane with the same Kakoune session
             map -docstring "New client - split right" global normal <c-l> ':evaluate-commands %{ set-option local windowing_placement horizontal; new }<ret>'
-        } 
+        }
     }
 }

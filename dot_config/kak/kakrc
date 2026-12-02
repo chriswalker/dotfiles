@@ -23,8 +23,8 @@ evaluate-commands %sh{
            source '$HOME/.config/kak/$file'
         } catch %{
             try %{
-                echo -debug \"%val{error}\" 
-            } catch {
+                echo -debug \"%val{error}\"
+            } catch %{
                 echo -debug 'Error sourcing $file'
             }
         }"

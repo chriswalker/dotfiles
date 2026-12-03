@@ -1,6 +1,5 @@
 # -----------------------------------------------------------------------------
 # Keyboard mappings - general
-# See plugins.kak for plugin-specific mappings
 # -----------------------------------------------------------------------------
 
 # General mappings.
@@ -23,7 +22,7 @@ hook global InsertCompletionShow .* %{
 }
 hook global InsertCompletionHide .* %{
     unmap window insert <tab> <c-n>; unmap window insert <s-tab> <c-p>
-} 
+}
 
 # See:
 # https://github.com/mawww/kakoune/wiki/Selections#how-to-make-x-select-lines-downward-and-x-select-lines-upward
@@ -50,14 +49,14 @@ map -docstring "Fuzzy-find files" global user f ':fz '
 # -----------------------------------------------------------------------------
 
 # Goto mode additions.
-map -docstring 'definition (LSP)' global goto d '<esc>:lsp-definition<ret>'
-map -docstring 'references (LSP)' global goto r '<esc>:lsp-references<ret>'
-map -docstring 'type definition (LSP)' global goto y '<esc>:lsp-type-definition<ret>'
-map -docstring 'implementations (LSP)' global goto I '<esc>:lsp-implementation<ret>'
-map -docstring 'document symbol (LSP)' global goto s '<esc>:lsp-goto-document-symbol<ret>'
-map -docstring 'previous function (LSP)' global goto [ '<esc>:lsp-previous-function<ret>'
-map -docstring 'next function (LSP)' global goto ] '<esc>:lsp-next-function<ret>'
+map -docstring "definition (LSP)" global goto d '<esc>:lsp-definition<ret>'
+map -docstring "references (LSP)" global goto r '<esc>:lsp-references<ret>'
+map -docstring "type definition (LSP)" global goto y '<esc>:lsp-type-definition<ret>'
+map -docstring "implementations (LSP)" global goto I '<esc>:lsp-implementation<ret>'
+map -docstring "document symbol (LSP)" global goto s '<esc>:lsp-goto-document-symbol<ret>'
+map -docstring "previous function (LSP)" global goto [ '<esc>:lsp-previous-function<ret>'
+map -docstring "next function (LSP)" global goto ] '<esc>:lsp-next-function<ret>'
 
 # Others.
-map -docstring 'show hover info for symbol (LSP)' global user i ':lsp-hover<ret>'
-map -docstring 'LSP - Enter LSP user mode' global user l ':enter-user-mode lsp<ret>'
+map -docstring "show hover info for symbol (LSP)" global user i ': lsp-hover<ret>'
+map -docstring "LSP - Enter LSP user mode" global user l ': enter-user-mode lsp<ret>'

@@ -42,8 +42,8 @@ set-face global MenuBackground black,bright-blue
 set-face global MenuInfo black,bright-white
 set-face global Information black,bright-blue
 set-face global Error red,bright-red+b
-set-face global DiagnosticError red,bright-red+b
-set-face global DiagnosticWarning yellow,bright-yellow+b
+set-face global DiagnosticError red,bright-red,red+u
+set-face global DiagnosticWarning yellow,bright-yellow,yellow+u
 set-face global StatusLine bright-blue,blue+b
 set-face global StatusLineMode blue,bright-blue
 set-face global StatusLineInfo blue,bright-blue
@@ -56,5 +56,3 @@ set-face global BufferPadding black
 # Custom
 set-face global Ruler black,white
 set-face global Todo red,bright-yellow+b
-set-face global DiagnosticWarning yellow,bright-yellow,yellow+u
-set-face global DiagnosticError red,bright-red,red+u

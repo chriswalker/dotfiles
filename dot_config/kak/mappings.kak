@@ -10,10 +10,10 @@
 map -docstring "Comment/uncomment selection (#)" global normal '#' ':comment-line<ret>'
 
 # jj to escape.
-hook global InsertChar j %{ 
+hook global InsertChar j %{
     try %{
-        exec -draft hH <a-k>jj<ret> d
-        exec <esc>
+        execute-keys -draft hH <a-k>jj<ret> d
+        execute-keys -with-hooks <esc>
     }
 }
 

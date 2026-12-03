@@ -25,7 +25,7 @@ plug "https://tangled.org/chrismwalker.net/golang.kak" ensure %{
 # -----------------------------------------------------------------------------
 try %{
     evaluate-commands %sh{ [ -n "$REX_BLOCK" ] || echo fail }
-    
+
     plug "https://tangled.org/chrismwalker.net/rex.kak" ensure %{
         hook global ModuleLoaded rex %{
             try %{

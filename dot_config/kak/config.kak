@@ -48,7 +48,7 @@ hook global WinCreate (?!\*).* %{
         cd "$(dirname "${kak_buffile}")" 2>/dev/null || exit
         git ls-files --error-unmatch "${kak_buffile}" >/dev/null 2>&1 || exit
         echo 'git show-diff'
-        echo 'hook window ModeChange insert:normal %{ git update-diff }'
+        echo 'hook window ModeChange pop:insert:.* %{ git update-diff }'
         echo 'remove-hooks buffer git-diff'
         echo 'hook -group git-diff buffer BufWritePost .* %{ git update-diff }'
     }

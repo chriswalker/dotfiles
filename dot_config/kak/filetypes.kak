@@ -14,12 +14,11 @@ set-option global lsp_auto_highlight_references true
 # Config for Go filetypes.
 hook global BufSetOption filetype=go %{
     set-option buffer formatcmd 'goimports'
-    set-option buffer lintcmd 'golangci-lint run'
+    # Some linting operations handled by gopls.
 
     remove-hooks buffer go-save
     hook -group go-save buffer BufWritePre .* %{
         format-buffer
-        lint
     }
 
     # Override some plugin colours.

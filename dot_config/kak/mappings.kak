@@ -24,23 +24,8 @@ hook global InsertCompletionHide .* %{
     unmap window insert <tab> <c-n>; unmap window insert <s-tab> <c-p>
 }
 
-# See:
-# https://github.com/mawww/kakoune/wiki/Selections#how-to-make-x-select-lines-downward-and-x-select-lines-upward
-define-command -params 1 extend-line-down %{
-    exec "<a-:>%arg{1}x"
-}
-define-command -params 1 extend-line-up %{
-    exec "<a-:><a-;>%arg{1}K<a-;>"
-    try %{
-        exec -draft ';<a-K>\n<ret>'
-        exec X
-    }
-    exec '<a-;><a-X>'
-}
-# nx selected n lines down.
-map global normal x ':extend-line-down %val{count}<ret>'
-# nX select n lines above.
-map global normal X ':extend-line-up %val{count}<ret>'
+# X: select line(s) with cursor at top, ready to extend with K.
+map -docstring "Select line with cursor at top" global normal X 'x<a-:><a-;>'
 
 # Invoke fuzzy-finder.
 map -docstring "Fuzzy-find files" global user f ':fz '

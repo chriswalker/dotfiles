@@ -14,7 +14,7 @@ set-option global scrolloff 3,3
 # Stop startup info box
 set-option global startup_info_version 99999999
 
-colorscheme flexoki-modified
+colorscheme flexoki
 
 # Highlight TODO-type comments
 add-highlighter global/ regex \b(TODO|BUG|FIXME|XXX|NOTE)\b 0:Todo

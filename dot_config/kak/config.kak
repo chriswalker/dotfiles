@@ -25,10 +25,6 @@ add-highlighter global/ wrap
 # Marker for excessive line length
 add-highlighter global/ column 90 Ruler
 
-# LSP diagnostics output colouring.
-set-face global DiagnosticWarning yellow,bright-yellow,yellow+u
-set-face global DiagnosticError   red,bright-red,red+u
-
 # Relative line numbers, highlight current line number
 add-highlighter global/numbers number-lines -relative -hlcursor -separator '  '
 

@@ -2,7 +2,7 @@
 # modeline.kak - formatting the status line
 # -----------------------------------------------------------------------------
 
-declare-option -docstring "VCS information (Jujutsu or Git) for the current buffer" \
+declare-option -docstring "VCS information (Jujutsu or Git) for the current window" \
     str modeline_vcs_info
 
 # Prefix the modeline with VCS info. The option is empty outside a repository.

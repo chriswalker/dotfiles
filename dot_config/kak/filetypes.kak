@@ -61,6 +61,16 @@ hook global BufSetOption filetype=lua %{
     hook -group lua-save buffer BufWritePre .* lsp-formatting-sync
 }
 
+# Fish.
+hook global BufSetOption filetype=fish %{
+    set-option buffer formatcmd 'fish_indent'
+
+    remove-hooks buffer fish-save
+    hook -group fish-save buffer BufWritePre .* %{
+        format-buffer
+    }
+}
+
 # Remove kakoune-lsp's default lsp-goto hooks, and re-apply them
 # with custom colouring.
 #

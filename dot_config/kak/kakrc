@@ -20,13 +20,9 @@ evaluate-commands %sh{
 
     for file in $files; do
         printf "%s\n" "try %{
-           source '$HOME/.config/kak/$file'
+           source '$kak_config/$file'
         } catch %{
-            try %{
-                echo -debug \"%val{error}\"
-            } catch %{
-                echo -debug 'Error sourcing $file'
-            }
+            echo -debug \"Error sourcing $file: %cal{error}\"
         }"
     done
 }

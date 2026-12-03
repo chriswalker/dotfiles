@@ -29,14 +29,11 @@ add-highlighter global/ column 90 Ruler
 set-face global DiagnosticWarning yellow,bright-yellow,yellow+u
 set-face global DiagnosticError   red,bright-red,red+u
 
-# Hooks
-# -----------------------------------------------------------------------------
-hook global WinCreate .* %{
-    # Relative line numbers, highlight current line number
-    add-highlighter buffer/numbers number-lines -relative -hlcursor -separator '  '
-    # Highlight matches
-    add-highlighter buffer/matching show-matching
-}
+# Relative line numbers, highlight current line number
+add-highlighter global/numbers number-lines -relative -hlcursor -separator '  '
+
+# Highlight matches
+add-highlighter global/matching show-matching
 
 # Fuzzy-finder replacement for fzf
 define-command fz -params 1 -shell-script-candidates %{

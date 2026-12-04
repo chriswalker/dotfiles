@@ -15,9 +15,19 @@ plug "https://tangled.org/chrismwalker.net/golang.kak" ensure %{
     map -docstring "Display coverage for current file" global golang c :go-coverage<ret>
     map -docstring "Add JSON tags to struct" global golang j :go-add-tags<space>json<ret>
 
-    hook global WinSetOption filetype=go %{
+    hook global WinSetOption filetype=(go|gomodfile) %{
         map -docstring "Go - Enter Go user mode" window user g ":enter-user-mode golang<ret>"
         hook -once -always window WinSetOption filetype=.* %{ unmap window user g }
+    }
+
+    # Override some golang.kak plugin colours.
+    hook global ModuleLoaded golang %{
+        set-face global Uninstrumented black
+        set-face global Covered green,bright-green
+        set-face global NotCovered red,bright-red
+        set-face global Dependency black
+        set-face global Hash green,bright-green
+        set-face global Version blue,bright-blue
     }
 }
 

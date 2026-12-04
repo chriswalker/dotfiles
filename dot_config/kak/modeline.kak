@@ -8,8 +8,6 @@ declare-option -docstring "VCS information (Jujutsu or Git) for the current wind
 # Prefix the modeline with VCS info. The option is empty outside a repository.
 set-option global modelinefmt "%%opt{modeline_vcs_info}%opt{modelinefmt}"
 
-# hook global WinCreate .* %{
-#     hook window NormalIdle .* %{
 define-command -hidden modeline-vcs-update %{
     evaluate-commands %sh{
         # Only file buffers have a directory to check.
@@ -20,7 +18,7 @@ define-command -hidden modeline-vcs-update %{
 
         if jj root --quiet >/dev/null 2>&1; then
             # Change ID plus any bookmarks. --ignore-working-copy stops
-            # every idle from snapshotting the working copy.
+            # every update from snapshotting the working copy.
             vcs_info=$(jj log --ignore-working-copy --no-graph -r @ \
                 -T 'change_id.short() ++ if(bookmarks, "|" ++ bookmarks.join(" "))')
         else
@@ -34,7 +32,6 @@ define-command -hidden modeline-vcs-update %{
         fi
     }
 }
-# }
 
 # Rather than refresh on Idle, refresh modeline VCS info when...
 # Buffer is shown

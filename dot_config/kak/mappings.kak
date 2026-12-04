@@ -6,7 +6,7 @@
 # -----------------------------------------------------------------------------
 
 # Comment out lines.
-map -docstring "Comment/uncomment selection (#)" global normal '#' ':comment-line<ret>'
+map -docstring "Comment/uncomment selection (#)" global normal '#' ': comment-line<ret>'
 
 # jj to escape.
 hook global InsertChar j %{
@@ -34,13 +34,13 @@ map -docstring "Fuzzy-find files" global user f ':fz '
 # -----------------------------------------------------------------------------
 
 # Goto mode additions.
-map -docstring "definition (LSP)" global goto d '<esc>:lsp-definition<ret>'
-map -docstring "references (LSP)" global goto r '<esc>:lsp-references<ret>'
-map -docstring "type definition (LSP)" global goto y '<esc>:lsp-type-definition<ret>'
-map -docstring "implementations (LSP)" global goto I '<esc>:lsp-implementation<ret>'
-map -docstring "document symbol (LSP)" global goto s '<esc>:lsp-goto-document-symbol<ret>'
-map -docstring "previous function (LSP)" global goto [ '<esc>:lsp-previous-function<ret>'
-map -docstring "next function (LSP)" global goto ] '<esc>:lsp-next-function<ret>'
+map -docstring "definition (LSP)" global goto d '<esc>: lsp-definition<ret>'
+map -docstring "references (LSP)" global goto r '<esc>: lsp-references<ret>'
+map -docstring "type definition (LSP)" global goto y '<esc>: lsp-type-definition<ret>'
+map -docstring "implementations (LSP)" global goto I '<esc>: lsp-implementation<ret>'
+map -docstring "document symbol (LSP)" global goto s '<esc>: lsp-goto-document-symbol<ret>'
+map -docstring "previous function (LSP)" global goto [ '<esc>: lsp-previous-function<ret>'
+map -docstring "next function (LSP)" global goto ] '<esc>: lsp-next-function<ret>'
 
 # Others.
 map -docstring "show hover info for symbol (LSP)" global user i ': lsp-hover<ret>'

@@ -9,14 +9,14 @@ plug "andreyorst/plug.kak" noload
 # -----------------------------------------------------------------------------
 plug "https://tangled.org/chrismwalker.net/golang.kak" ensure %{
     try %{ declare-user-mode golang }
-    map -docstring "Switch to alternate file" global golang a :go-alternate<ret>
-    map -docstring "Display godoc for symbol (LSP)" global golang d :lsp-hover<ret>
-    map -docstring "Run tests in current package" global golang t :go-test<ret>
-    map -docstring "Display coverage for current file" global golang c :go-coverage<ret>
-    map -docstring "Add JSON tags to struct" global golang j :go-add-tags<space>json<ret>
+    map -docstring "Switch to alternate file" global golang a ": go-alternate<ret>"
+    map -docstring "Display godoc for symbol (LSP)" global golang d ": lsp-hover<ret>"
+    map -docstring "Run tests in current package" global golang t ": go-test<ret>"
+    map -docstring "Display coverage for current file" global golang c ": go-coverage<ret>"
+    map -docstring "Add JSON tags to struct" global golang j ": go-add-tags<space>json<ret>"
 
     hook global WinSetOption filetype=(go|gomodfile) %{
-        map -docstring "Go - Enter Go user mode" window user g ":enter-user-mode golang<ret>"
+        map -docstring "Go - Enter Go user mode" window user g ": enter-user-mode golang<ret>"
         hook -once -always window WinSetOption filetype=.* %{ unmap window user g }
     }
 

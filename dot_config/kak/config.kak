@@ -3,7 +3,7 @@
 # -----------------------------------------------------------------------------
 
 # UI changes: get rid of clippy, don't change terminal title
-set global ui_options terminal_assistant=off terminal_set_title=false
+set-option global ui_options terminal_assistant=off terminal_set_title=false
 
 # Set tab widths to 4 spaces
 set-option global tabstop 4

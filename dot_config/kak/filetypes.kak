@@ -20,18 +20,6 @@ hook global BufSetOption filetype=go %{
     hook -group go-save buffer BufWritePre .* %{
         format-buffer
     }
-
-    # Override some plugin colours.
-    set-face global Uninstrumented black
-    set-face global Covered green,bright-green
-    set-face global NotCovered red,bright-red
-}
-
-# Go module files.
-hook global BufCreate .*go\.(mod|sum) %{
-    set-face global Dependency black
-    set-face global Hash green,bright-green
-    set-face global Version blue,bright-blue
 }
 
 # Shell scripts.
